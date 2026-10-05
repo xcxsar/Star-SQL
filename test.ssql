@@ -1,0 +1,44 @@
+# DDL
+
+crear bd 'Comida';
+
+usar bd 'Comida';
+
+crear tabla 'frutas' {
+    'id': entero
+    'nombre': cadena,
+    'color': cadena
+};
+
+alterar tabla 'frutas' {
+    'nombre' -> 'Nombre',
+    'color' -> 'Color'
+};
+
+renombrar tabla 'frutas' -> 'Frutas';
+
+truncar tabla 'Frutas';
+
+eliminar tabla 'Frutas';
+
+eliminar bd 'Comida';
+
+# DML
+
+leer tabla 'Frutas';
+
+insertar en 'Frutas' {
+    'id': 1,
+    'Nombre': 'Manzana',
+    'Color': 'Rojo'
+};
+
+actualizar 'Frutas' {
+    'id': 1
+} en {
+    'Color': 'Verde'
+};
+
+borrar en 'Frutas' {
+    'id': 1
+};
