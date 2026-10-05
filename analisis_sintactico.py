@@ -152,7 +152,6 @@ if __name__ == '__main__':
             cadena = f.read().strip()
             
         print(f"Evaluando código:\n{'-'*30}\n{cadena}\n{'-'*30}")
-        # ¡La variable analizador por fin existe y se la pasamos aquí!
         result = parser.parse(cadena, lexer=analizador)
     except FileNotFoundError:
         print("El archivo 'test.ssql' no fue encontrado.")
