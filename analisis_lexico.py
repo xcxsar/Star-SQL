@@ -1,6 +1,4 @@
 from ply.lex import lex as lex
-import codecs
-import os
 
 # Definir palabras reservadas
 
@@ -21,6 +19,13 @@ reservadas = {
     'insertar': 'INSERT',
     'actualizar': 'UPDATE',
     'borrar': 'DELETE',
+    'en': 'EN',
+    'de': 'DE',
+    'donde': 'DONDE',
+    'establecer': 'SETE',
+
+    # variables
+    'var': 'DECL',
 
     # tipos de datos
     'nulo': 'NULL',
@@ -70,8 +75,8 @@ def t_VAR(t):
     return t
 
 def t_NUM(t):
-    r'\d+'
-    t.value = int(t.value)
+    r'\d+\.\d+|\d+'
+    t.value = float(t.value) if '.' in t.value else int(t.value)
     return t
 
 def t_STR(t):
@@ -86,7 +91,5 @@ def t_newline(t):
 def t_error(t):
     print(f'Error léxico: Caracter inesperado "{t.value[0]}" en la línea {t.lexer.lineno}')
     t.lexer.skip(1)
-
-codigo = open('test.ssql').read().strip()
 
 analizador = lex()

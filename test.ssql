@@ -5,7 +5,7 @@ crear bd 'Comida';
 usar bd 'Comida';
 
 crear tabla 'frutas' {
-    'id': entero
+    'id': entero,
     'nombre': cadena,
     'color': cadena
 };
@@ -25,20 +25,34 @@ eliminar bd 'Comida';
 
 # DML
 
-leer tabla 'Frutas';
+leer * de 'Frutas';
 
-insertar en 'Frutas' {
-    'id': 1,
-    'Nombre': 'Manzana',
-    'Color': 'Rojo'
-};
+leer * de 'Frutas' donde 'Color' = 'Rojo';
+
+leer 'Nombre', 'Color' de 'Frutas' donde 'id' = 1;
 
 actualizar 'Frutas' {
     'id': 1
-} en {
+} establecer {
     'Color': 'Verde'
 };
 
 borrar en 'Frutas' {
     'id': 1
 };
+
+# Variables
+
+var precio = 10 * 0.89;
+var descuento = -5;
+var total = precio + descuento;
+
+insertar en 'Frutas' {
+    'id': 1,
+    'Nombre': 'Manzana',
+    'Precio': precio,
+    'Descuento': descuento,
+    'Total': total
+};
+
+leer 'Nombre', 'Precio' de 'Frutas' donde 'id' = -1;
