@@ -45,5 +45,3 @@ htmlcov/
 # PLY generated files
 parser.out
 parsetab.py
-
-test.txt
